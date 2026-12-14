@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="G-MARK — музыкант и автор песен. Официальный сайт: треки, соцсети, новости.">
+<title>G-MARK — Официальный сайт</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: radial-gradient(circle at 70% 20%, #1b1035 0%, #0a0a14 55%, #050508 100%);
+    color: #fff; font-family: 'Segoe UI', Arial, sans-serif; min-height: 100vh;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== ВЕРХНЯЯ ПОЛОСА ===== */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 15px 20px 0; position: relative; z-index: 60; flex-wrap: wrap;
+  }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; flex: 1; }
+  .tab {
+    padding: 9px 18px; border-radius: 30px; cursor: pointer; font-family: inherit;
+    border: 1px solid rgba(168, 85, 247, 0.4); background: transparent;
+    color: #b8b8d0; font-size: 0.9rem; transition: 0.3s;
+  }
+  .tab:hover { color: #e9d5ff; border-color: #a855f7; }
+  .tab.active { background: #a855f7; color: #000; box-shadow: 0 0 15px rgba(168, 85, 247, 0.6); }
+  .lang-btn, .auth-btn {
+    padding: 9px 18px; font-size: 0.9rem; font-family: inherit; white-space: nowrap;
+    color: #e9d5ff; background: rgba(168, 85, 247, 0.15);
+    border: 1px solid #a855f7; border-radius: 30px;
+    cursor: pointer; transition: 0.3s;
+  }
+  .lang-btn:hover, .auth-btn:hover { background: #a855f7; color: #000; }
+
+  main > section { display: none; }
+  main > section.show { display: block; }
+
+  /* ===== ГЛАВНАЯ ===== */
+  header { text-align: center; padding: 60px 20px 40px; position: relative; }
+  .bar {
+    position: absolute; top: 10px;
+    width: 4px; height: 220px; border-radius: 4px;
+    background: #a855f7;
+    box-shadow: 0 0 20px #a855f7, 0 0 50px #a855f7;
+  }
+  .bar.left  { left: 12%; opacity: 0.8; }
+  .bar.right { right: 12%; opacity: 0.8; }
+  .logo {
+    font-size: 9vw; font-weight: 900; letter-spacing: 20px;
+    color: #fff; cursor: pointer; user-select: none;
+    text-shadow: 0 0 10px #a855f7, 0 0 25px #a855f7, 0 0 60px #7c3aed, 0 0 100px #7c3aed;
+  }
+  .btn {
+    margin-top: 35px; padding: 15px 50px; font-size: 1.2rem;
+    color: #e9d5ff; background: rgba(168, 85, 247, 0.15);
+    border: 2px solid #a855f7; border-radius: 40px;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.6), inset 0 0 10px rgba(168, 85, 247, 0.3);
+    cursor: pointer; transition: 0.3s; font-family: inherit;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 15px rgba(168, 85, 247, 0.6); }
+    50%      { box-shadow: 0 0 45px #a855f7; }
+  }
+  .btn:hover { background: #a855f7; color: #000; box-shadow: 0 0 40px #a855f7; }
+
+  .cards { display: flex; gap: 20px; flex-wrap: wrap; padding-bottom: 60px; }
+  .card {
+    flex: 1 1 280px;
+    background: rgba(20, 16, 40, 0.7);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 16px; padding: 25px;
+  }
+  .card h2 { font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 15px; }
+  .card h2 span { color: #a855f7; }
+  .card p, .card a { color: #b8b8d0; font-size: 0.95rem; line-height: 1.7; }
+  .track {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(168, 85, 247, 0.08);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.95rem;
+  }
+  .track small { display: block; color: #8888aa; }
+  .play-link {
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid #a855f7; color: #a855f7;
+    border-radius: 50%; width: 36px; height: 36px; flex-shrink: 0;
+    text-decoration: none; font-size: 0.9rem;
+  }
+  .play-link:hover { background: #a855f7; color: #000; }
+  .eq { display: flex; gap: 5px; justify-content: center; margin-top: 20px; }
+  .eq span {
+    width: 6px; height: 35px; border-radius: 3px;
+    background: #a855f7; box-shadow: 0 0 10px #a855f7;
+    animation: dance 0.9s infinite ease-in-out;
+  }
+  .eq span:nth-child(1) { animation-delay: 0s;    height: 40px; }
+  .eq span:nth-child(2) { animation-delay: 0.15s; height: 25px; }
+  .eq span:nth-child(3) { animation-delay: 0.3s;  height: 45px; }
+  .eq span:nth-child(4) { animation-delay: 0.45s; height: 30px; }
+  .eq span:nth-child(5) { animation-delay: 0.6s;  height: 38px; }
+  @keyframes dance { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1.3); } }
+  .tagline { margin-top: 10px; color: #b8b8d0; font-size: 1rem; letter-spacing: 3px; min-height: 1.5em; }
+  .tagline::after { content: '|'; color: #a855f7; animation: blink 0.7s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .star {
+    position: fixed; width: 3px; height: 3px; border-radius: 50%;
+    background: #fff; animation: twinkle 4s infinite;
+  }
+  @keyframes twinkle { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.9; box-shadow: 0 0 8px #fff; } }
+
+  /* ===== ТРЕКИ / ПОИСК ===== */
+  .page-title {
+    text-align: center; letter-spacing: 3px; font-size: 1.6rem;
+    margin: 40px 0 25px; color: #e9d5ff;
+  }
+  .page-title span { color: #a855f7; }
+  .tracks-wrap { max-width: 640px; margin: 0 auto 60px; }
+  .search-wrap { max-width: 560px; margin: 0 auto 60px; }
+  #searchInput {
+    width: 100%; padding: 14px 20px;
+    background: #0d0d1a; color: #fff;
+    border: 1px solid rgba(168, 85, 247, 0.5); border-radius: 30px;
+    font-family: inherit; font-size: 1rem; outline: none;
+  }
+  #searchInput:focus { border-color: #a855f7; box-shadow: 0 0 15px rgba(168,85,247,0.4); }
+  .no-res { text-align: center; color: #8888aa; margin-top: 20px; }
+  .search-hint { text-align: center; color: #8888aa; margin-top: 16px; font-size: 0.9rem; }
+
+  /* ===== ОКНА ===== */
+  .overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(5, 5, 8, 0.96); overflow-y: auto;
+  }
+  .box {
+    max-width: 400px; margin: 8vh auto;
+    background: rgba(20, 16, 40, 0.95);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    border-radius: 16px; padding: 30px;
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.3);
+  }
+  .box h3 { text-align: center; letter-spacing: 2px; margin-bottom: 20px; color: #e9d5ff; font-size: 1.1rem; }
+  .box input, .box textarea {
+    width: 100%; padding: 12px 16px; margin-bottom: 12px;
+    background: #0d0d1a; color: #fff;
+    border: 1px solid rgba(168, 85, 247, 0.5); border-radius: 10px;
+    font-family: inherit; font-size: 0.95rem; outline: none; resize: none;
+  }
+  .box input:focus, .box textarea:focus { border-color: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,0.4); }
+  .auth-submit {
+    width: 100%; padding: 12px; margin-top: 5px;
+    border: none; border-radius: 30px; cursor: pointer;
+    background: #a855f7; color: #000; font-weight: 700;
+    font-family: inherit; font-size: 1rem; transition: 0.3s;
+  }
+  .auth-submit:hover { box-shadow: 0 0 25px #a855f7; }
+  .auth-close {
+    display: block; margin: 15px auto 0; background: none; border: none;
+    color: #8888aa; cursor: pointer; font-family: inherit; font-size: 0.85rem;
+  }
+  .auth-close:hover { color: #a855f7; }
+  .auth-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+  .auth-tabs button {
+    flex: 1; padding: 10px; border-radius: 30px; cursor: pointer;
+    border: 1px solid #a855f7; background: transparent;
+    color: #b8b8d0; font-family: inherit; font-size: 0.9rem; transition: 0.3s;
+  }
+  .auth-tabs button.active { background: #a855f7; color: #000; }
+  .lang-list { display: flex; flex-direction: column; gap: 8px; }
+  .lang-list button {
+    padding: 11px 16px; border-radius: 10px; cursor: pointer; text-align: left;
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    color: #e9d5ff; font-family: inherit; font-size: 1rem; transition: 0.3s;
+  }
+  .lang-list button:hover { background: #a855f7; color: #000; }
+
+  /* ===== ПРОФИЛЬ ===== */
+  .prof-ava {
+    width: 80px; height: 80px; margin: 0 auto 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.4rem; border-radius: 50%;
+    background: rgba(168, 85, 247, 0.15);
+    border: 2px solid #a855f7;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  }
+  .ava-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
+  .ava-row button {
+    width: 42px; height: 42px; font-size: 1.3rem; cursor: pointer;
+    border-radius: 50%; background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.35); transition: 0.3s;
+  }
+  .ava-row button.sel { background: #a855f7; box-shadow: 0 0 12px #a855f7; }
+  .prof-logout {
+    width: 100%; padding: 11px; margin-top: 6px; cursor: pointer;
+    border-radius: 30px; font-family: inherit; font-size: 0.95rem;
+    background: transparent; border: 1px solid #f43f5e; color: #f43f5e; transition: 0.3s;
+  }
+  .prof-logout:hover { background: #f43f5e; color: #000; }
+  .box label { display: block; color: #8888aa; font-size: 0.8rem; margin: 8px 0 5px 4px; }
+
+  footer {
+    text-align: center; padding: 25px; color: #55556a; font-size: 0.8rem;
+    border-top: 1px solid rgba(168, 85, 247, 0.15);
+  }
+  @media (max-width: 700px) {
+    .logo { letter-spacing: 8px; }
+    .bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="lang-btn" id="langBtn" onclick="openLang()">🌐 RU</button>
+  <nav class="tabs">
+    <button class="tab active" data-tab="home"   onclick="switchTab('home')">🏠 Главная</button>
+    <button class="tab" data-tab="tracks" onclick="switchTab('tracks')">🎵 Треки</button>
+    <button class="tab" data-tab="about"  onclick="switchTab('about')">👤 О мне</button>
+    <button class="tab" data-tab="search" onclick="switchTab('search')">🔍 Поиск</button>
+  </nav>
+  <button class="auth-btn" id="authBtn" onclick="openProfile()">Войти</button>
+</div>
+
+<main>
+  <!-- ГЛАВНАЯ -->
+  <section id="tab-home" class="show">
+    <header>
+      <div class="bar left"></div>
+      <div class="bar right"></div>
+      <h1 class="logo" id="logo">G-MARK</h1>
+      <p class="tagline" id="tagline"></p>
+      <div class="eq"><span></span><span></span><span></span><span></span><span></span></div>
+      <button class="btn" onclick="switchTab('tracks')">▶ Слушать</button>
+    </header>
+    <div class="container cards">
+      <div class="card">
+        <h2 id="aboutTitle"><span>ОБО</span> МНЕ</h2>
+        <p id="aboutText">G-Mark — музыкант и автор песен.<br>Моя музыка — это отражение реальной жизни, эмоций и мыслей.</p>
+      </div>
+      <div class="card">
+        <h2 id="socialsTitle"><span>СОЦ</span>СЕТИ</h2>
+        <div class="track">
+          <div>📸 Instagram <small>@gmark.original</small></div>
+          <a href="https://www.instagram.com/gmark.original/" target="_blank" class="play-link">→</a>
+        </div>
+        <div class="track">
+          <div>✈️ Telegram <small>@NewMusicMark</small></div>
+          <a href="https://t.me/NewMusicMark" target="_blank" class="play-link">→</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТРЕКИ -->
+  <section id="tab-tracks">
+    <h2 class="page-title" id="tracksTitle"><span>ТРЕ</span>КИ</h2>
+    <div class="tracks-wrap">
+     
